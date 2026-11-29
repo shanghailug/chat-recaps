@@ -6,9 +6,9 @@ Chat Recaps
 
 Demo _TODO_
 
-### Calcit 0.46.0
+### Calcit 0.49.0
 
-构建需要 Calcit 和 `@calcit/procs` 0.46.0。PR 仅运行检查和构建，原服务器部署仅在主分支推送时执行。
+构建需要 Calcit 和 `@calcit/procs` 0.49.0，并使用正式 Respo 0.20.1 与 UI 0.16.7。升级后需重新安装依赖和完整刷新。热更新保留原行为。PR 仅运行检查和构建，原服务器部署仅在主分支推送时执行。
 
 ### Usages
 
