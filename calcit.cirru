@@ -28,16 +28,23 @@
                     {} (:padding "|8px 16px") (:border-bottom "|1px solid #eee")
                   button $ {} (:inner-text "|001 OCR") (:style ui/button)
                     :on-click $ fn (e d!)
+                      fn-type $ Fn respo.schema/RespoEvent
+                        Fn schema/Action (-> Unit) (:features :io :state)
+                        -> Unit
+                        :features :io :state
                       d! $ schema/Action :set-recap |001
                   space-x 8
                   button $ {} (:inner-text "|002 Agile") (:style ui/button)
                     :on-click $ fn (e d!)
+                      fn-type $ Fn respo.schema/RespoEvent
+                        Fn schema/Action (-> Unit) (:features :io :state)
+                        -> Unit
+                        :features :io :state
                       d! $ schema/Action :set-recap |002
                 respo.core/keyed->
                   {} $ :style $ merge ui/expand
                     {} $ :overflow :auto
                   map-indexed filtered $ fn (idx msg)
-                    hint-fn $ Fn Number (Map Tag String) (-> respo.schema/ChildPair)
                     respo.core/keyed-component idx $ comp-message msg
           :examples $ []
           :schema $ quote $ Fn String (-> respo.schema/Component)
@@ -205,13 +212,11 @@
             match action $
               :set-recap code
               reset! *recap code
-            , &unit
+            render-app!
           :examples $ []
-          :schema $ quote $ Fn schema/Action (-> Unit) (:features :state)
+          :schema $ quote $ Fn schema/Action (-> Unit) (:features :io :state)
         'main! $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn main! () (println "|Chat Recaps started.") (render-app!)
-            add-watch! *recap :changes $ fn (s p) (render-app!)
-            , &unit
+          :code $ quote $ defn main! () (println "|Chat Recaps started.") (render-app!) &unit
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
         'mount-target $ %{} 'CodeEntry (:doc |)
@@ -221,10 +226,7 @@
           :schema $ quote respo.dom/DomElement
         'reload! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn reload! ()
-            if (js-nullish? build-errors)
-              do (remove-watch! *recap :changes) (render-app!)
-                add-watch! *recap :changes $ fn (s p) (render-app!)
-              , &unit
+            if (js-nullish? build-errors) (render-app!) &unit
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
         'render-app! $ %{} 'CodeEntry (:doc |)
