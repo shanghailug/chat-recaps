@@ -3,14 +3,13 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |app
   :entries $ {} $ :default
-    {} (:description |) (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
-      :feature-policy $ {}
+    {} (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
       :modules $ [] |respo.calcit/ |respo-ui.calcit/
       :type-slots $ {} $ :dispatch-op 'app.schema/Action
   :files $ {}
     'app.comp.container $ %{} 'FileEntry
       :defs $ {}
-        'comp-container $ %{} 'CodeEntry (:doc |)
+        'comp-container $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-container (recap)
             let
                 filtered $ filter data/messages $ fn (msg)
@@ -46,9 +45,8 @@
                     {} $ :overflow :auto
                   map-indexed filtered $ fn (idx msg)
                     respo.core/keyed-component idx $ comp-message msg
-          :examples $ []
           :schema $ quote $ Fn String (-> respo.schema/Component)
-        'comp-message $ %{} 'CodeEntry (:doc |)
+        'comp-message $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-message (msg)
             div
               {} $ :style $ merge ui/row
@@ -59,18 +57,16 @@
               span
                 {} $ :style $ {} (:flex 1) (:white-space :pre-wrap)
                 <> $ .unwrap-or (get msg :text) |
-          :examples $ []
           :schema $ quote $ Fn (Map Tag String) (-> respo.schema/Component)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.comp.container
-          :require (respo-ui.core :as ui)
-            respo.core :refer $ defcomp div span button <>
-            respo.comp.space :refer $ space-x
-            app.schema :as schema
-            app.data :as data
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.comp.container $ :require (respo-ui.core :as ui)
+          respo.core :refer $ defcomp div span button <>
+          respo.comp.space :refer $ space-x
+          app.schema :as schema
+          app.data :as data
     'app.data $ %{} 'FileEntry
       :defs $ {} $ 'messages
-        %{} 'CodeEntry (:doc |)
+        %{} 'CodeEntry
           :code $ quote $ def messages
             []
               {} (:recap |001) (:author |Bot) (:text "|(2017年某一天)")
@@ -197,58 +193,49 @@
               {} (:recap |002) (:author |wormwang) (:text "|系统软件里有UT覆盖要求，到97%，甚至100%，不过很多人还是后补UT的")
               {} (:recap |002) (:author "|风的一天") (:text "|还是多读书多交流 不然看到的不是太抽象就是看到的太局限")
               {} (:recap |002) (:author |Bot) (:text "|(播放完成)")
-          :examples $ []
           :schema $ quote $ List (Map Tag String)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.data
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.data
     'app.main $ %{} 'FileEntry
       :defs $ {}
-        '*recap $ %{} 'CodeEntry (:doc |)
+        '*recap $ %{} 'CodeEntry
           :code $ quote $ defref *recap |001
-          :examples $ []
           :schema $ quote $ Ref String
-        'dispatch! $ %{} 'CodeEntry (:doc |)
+        'dispatch! $ %{} 'CodeEntry
           :code $ quote $ defn dispatch! (action)
             match action $
               :set-recap code
               reset! *recap code
             render-app!
-          :examples $ []
           :schema $ quote $ Fn schema/Action (-> Unit) (:features :io :state)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () (println "|Chat Recaps started.") (render-app!) &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'mount-target $ %{} 'CodeEntry (:doc |)
+        'mount-target $ %{} 'CodeEntry
           :code $ quote $ def mount-target
             .unwrap $ query-selector |.app
-          :examples $ []
           :schema $ quote respo.dom/DomElement
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! ()
             if (js-nullish? build-errors) (render-app!) &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'render-app! $ %{} 'CodeEntry (:doc |)
+        'render-app! $ %{} 'CodeEntry
           :code $ quote $ defn render-app! ()
             render-with! mount-target
               fn () $ comp-container @*recap
               , dispatch!
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.main
-          :require
-            respo.core :refer $ render-with!
-            respo.ffi.browser :refer $ query-selector
-            app.comp.container :refer $ comp-container
-            app.schema :as schema
-            |./calcit.build-errors :default build-errors
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.main $ :require
+          respo.core :refer $ render-with!
+          respo.ffi.browser :refer $ query-selector
+          app.comp.container :refer $ comp-container
+          app.schema :as schema
+          |./calcit.build-errors :default build-errors
     'app.schema $ %{} 'FileEntry
       :defs $ {} $ 'Action
-        %{} 'CodeEntry (:doc |)
+        %{} 'CodeEntry
           :code $ quote $ defenum Action (:set-recap String)
-          :examples $ []
           :schema $ quote EnumDef
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.schema
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.schema
